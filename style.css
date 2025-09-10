@@ -1,0 +1,143 @@
+/* Base + layout */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(to bottom, #e8f5e9, #ffffff);
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 25px;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+/* Header */
+.header h1 {
+  font-size: 2.3rem;
+  color: #2e7d32;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.header p {
+  margin: 2px;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Section card */
+.section {
+  margin-top: 26px;
+  background: #f1f8e9;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Buttons */
+button {
+  background-color: #43a047;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  margin-right: 8px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(46,125,50,0.18); }
+button.secondary {
+  background: #9e9e9e;
+  font-weight: 600;
+}
+
+/* Results */
+.result {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  min-height: 28px;
+  transition: all 0.18s ease;
+}
+.result.recyclable { color: #2e7d32; }
+.result.compostable { color: #f9a825; }
+.result.trash { color: #c62828; }
+
+/* Tips area */
+.tips {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #e8fdf1;
+  font-size: 15px;
+  text-align: left;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.06);
+  line-height: 1.5;
+}
+
+/* Tip list styling */
+.tips ul { padding-left: 20px; margin: 6px 0; }
+.tips li { margin-bottom: 6px; }
+
+/* Image preview */
+#preview {
+  margin-top: 10px;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 2px solid #a5d6a7;
+  transition: transform 0.25s ease, box-shadow 0.2s ease;
+  display:block;
+  margin-left:auto;
+  margin-right:auto;
+}
+#preview:hover { transform: scale(1.03); box-shadow: 0 8px 22px rgba(0,0,0,0.12); }
+
+/* Floating leaves/flowers (emoji-based) */
+#leaves {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* .leaf is used for emoji leaves/flowers */
+.leaf {
+  position: absolute;
+  top: -10vh;
+  font-size: 26px;
+  opacity: 0.95;
+  transform-origin: center;
+  animation: floatLeaf linear infinite;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.12));
+}
+
+/* floating animation */
+@keyframes floatLeaf {
+  0% { transform: translateY(-20vh) rotate(0deg); opacity: 0.95; }
+  50% { opacity: 0.9; }
+  100% { transform: translateY(120vh) rotate(360deg); opacity: 0.2; }
+}
+
+/* subtle decorative corner emojis */
+body::before {
+  content: "🌳 🌸";
+  font-size: 2.3rem;
+  position: fixed;
+  bottom: 10px;
+  left: 12px;
+  opacity: 0.14;
+  z-index: 0;
+}
