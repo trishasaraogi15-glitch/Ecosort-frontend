@@ -146,7 +146,7 @@ document.getElementById("classifyBtn").addEventListener("click", async () => {
   formData.append("file", fileInput.files[0]);
 
   try {
-    const res = await fetch("https://huggingface.co/spaces/trishasaraogi/ecosort-backend", { method: "POST", body: formData });
+    const res = await fetch("https://trishasaraogi-ecosort-backend.hf.space", { method: "POST", body: formData });
     const data = await res.json();
     if (data.label) {
       // **UNCHANGED**: call showResult with the label
@@ -172,7 +172,7 @@ document.getElementById("classifyTextBtn").addEventListener("click", async () =>
   }
 
   try {
-    const res = await fetch("https://huggingface.co/spaces/trishasaraogi/ecosort-backend", {
+    const res = await fetch("https://trishasaraogi-ecosort-backend.hf.space", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: textInput })
@@ -198,3 +198,4 @@ document.getElementById("imageInput").addEventListener("change", function () {
     preview.style.display = "block";
   }
 });
+
