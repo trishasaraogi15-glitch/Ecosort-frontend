@@ -7,21 +7,22 @@ function spawnLeaf() {
   const node = document.createElement("div");
   node.className = "leaf";
   node.textContent = LEAF_EMOJIS[Math.floor(Math.random()*LEAF_EMOJIS.length)];
-  node.style.left = `${Math.random() * 100}vw`; // random horizontal pos
-  const size = 20 + Math.random()*30; // px
+  const left = Math.random() * 100;
+  node.style.left = `${left}vw`;
+  const size = 20 + Math.random()*30;
   node.style.fontSize = `${size}px`;
-  const dur = 6 + Math.random()*8; // seconds
+  const dur = 6 + Math.random()*8;
   node.style.animationDuration = `${dur}s`;
   node.style.animationDelay = `${-Math.random()*dur}s`;
   leavesContainer.appendChild(node);
   setTimeout(()=> { node.remove(); }, (dur+1)*1000);
 }
 setInterval(spawnLeaf, 600);
-for (let i=0;i<6;i++) spawnLeaf(); // spawn initially
+for (let i=0;i<6;i++) spawnLeaf();
 
 
 /* --------------------------
-   ECO TIPS
+   ECO TIPS (same as before)
    -------------------------- */
 const ecoTips = {
   recyclable: [
@@ -46,15 +47,17 @@ const ecoTips = {
 
 
 /* --------------------------
-   UI helpers
+   Result handling (unchanged)
    -------------------------- */
 function showResult(type, elementId, tipsId) {
   const resultBox = document.getElementById(elementId);
   const tipsBox = document.getElementById(tipsId);
+
   const key = (type || "").toString().toLowerCase();
 
   resultBox.className = "result " + key;
   resultBox.textContent = key ? key.charAt(0).toUpperCase() + key.slice(1) : "Unknown";
+
   tipsBox.innerHTML = "";
 
   const viewBtn = document.createElement("button");
@@ -83,7 +86,7 @@ function showTipsForCategory(categoryKey, tipsId) {
   back.textContent = "Back";
   back.style.marginTop = "8px";
   back.addEventListener("click", () => {
-    if (tipsId === "imageTips") {
+    if (document.getElementById("imageResult").textContent) {
       showResult(document.getElementById("imageResult").textContent, "imageResult", "imageTips");
     } else {
       showResult(document.getElementById("textResult").textContent, "textResult", "textTips");
@@ -93,91 +96,5 @@ function showTipsForCategory(categoryKey, tipsId) {
 }
 
 function clearResults() {
-  const preview = document.getElementById("preview");
-  const imageInput = document.getElementById("imageInput");
-  imageInput.value = "";
-  preview.src = "";
-  preview.style.display = "none";
-  document.getElementById("imageResult").textContent = "";
-  document.getElementById("imageResult").className = "result";
-  document.getElementById("imageTips").innerHTML = "";
+  const preview = document.getElementById
 
-  document.getElementById("textInput").value = "";
-  document.getElementById("textResult").textContent = "";
-  document.getElementById("textResult").className = "result";
-  document.getElementById("textTips").innerHTML = "";
-}
-
-
-/* --------------------------
-   Hugging Face Backend Calls
-   -------------------------- */
-const API_URL = "https://trishasaraogi-ecosort-backend.hf.space/run/predict"; 
-// ^ replace with your Space’s URL if needed
-
-/* IMAGE CLASSIFICATION */
-document.getElementById("classifyBtn").addEventListener("click", async () => {
-  const fileInput = document.getElementById("imageInput");
-  if (!fileInput.files[0]) {
-    alert("Please upload an image first!");
-    return;
-  }
-  const file = fileInput.files[0];
-  const buffer = await file.arrayBuffer();
-  const base64 = btoa(String.fromCharCode(...new Uint8Array(buffer)));
-
-  try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: [`data:image/jpeg;base64,${base64}`], fn_index: 0 })
-    });
-    const result = await res.json();
-    const label = result.data[0];
-    if (label) {
-      showResult(label.toLowerCase(), "imageResult", "imageTips");
-      const preview = document.getElementById("preview");
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
-    } else {
-      document.getElementById("imageResult").textContent = "❌ Could not classify image.";
-    }
-  } catch (err) {
-    document.getElementById("imageResult").textContent = "❌ Error connecting to backend.";
-  }
-});
-
-/* TEXT CLASSIFICATION */
-document.getElementById("classifyTextBtn").addEventListener("click", async () => {
-  const textInput = document.getElementById("textInput").value.trim();
-  if (!textInput) {
-    alert("Please enter text first!");
-    return;
-  }
-  try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: [textInput], fn_index: 1 })
-    });
-    const result = await res.json();
-    const label = result.data[0];
-    if (label) {
-      showResult(label.toLowerCase(), "textResult", "textTips");
-    } else {
-      document.getElementById("textResult").textContent = "❌ Could not classify text.";
-    }
-  } catch (err) {
-    document.getElementById("textResult").textContent = "❌ Error connecting to backend.";
-  }
-});
-
-/* Image preview */
-document.getElementById("imageInput").addEventListener("change", function () {
-  const preview = document.getElementById("preview");
-  const file = this.files[0];
-  if (file) {
-    preview.src = URL.createObjectURL(file);
-    preview.style.display = "block";
-  }
-});
